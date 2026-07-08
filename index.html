@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Metadata Inspector</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- EXIF.js for image metadata -->
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 File Metadata Inspector</h1>
+            <p>Upload an Image or PDF to instantly extract hidden metadata, dimensions, and camera EXIF data.</p>
+        </header>
+
+        <main>
+            <!-- Upload Zone -->
+            <div id="dropZone" class="drop-zone">
+                <span class="drop-icon">📂</span>
+                <p>Drag & Drop your file here</p>
+                <p class="sub-text">or</p>
+                <label for="fileInput" class="upload-btn">Browse Files</label>
+                <input type="file" id="fileInput" accept="image/*,application/pdf" hidden>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsArea" class="results-area hidden">
+                <div class="result-header">
+                    <h2 id="fileName">filename.ext</h2>
+                    <button id="resetBtn" class="reset-btn">Analyze Another File</button>
+                </div>
+
+                <div class="metadata-grid">
+                    <!-- Standard File API Data -->
+                    <div class="meta-card">
+                        <h3>General Information</h3>
+                        <ul id="generalMeta" class="meta-list"></ul>
+                    </div>
+
+                    <!-- Image Specific Data (Dimensions) -->
+                    <div class="meta-card hidden" id="imageCard">
+                        <h3>Image Properties</h3>
+                        <ul id="imageMeta" class="meta-list"></ul>
+                    </div>
+
+                    <!-- EXIF Data -->
+                    <div class="meta-card hidden" id="exifCard">
+                        <h3>Camera & EXIF Data</h3>
+                        <ul id="exifMeta" class="meta-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
